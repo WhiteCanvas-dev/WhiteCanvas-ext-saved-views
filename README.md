@@ -4,6 +4,8 @@
 
 Saves the current tab's state under a name and lets you reopen it in a new tab from the side panel at any time. Useful for the filter combinations you keep coming back to: set them up once, save, and open them with one click.
 
+![The Saved Views side panel, with saved views sorted into folders next to the list they open](docs/screenshot.webp)
+
 ## What it does
 
 - Saves the current tab's search text, filter pills, sort order, view (grid / justified / masonry and its sizes), and skin
@@ -42,7 +44,8 @@ Saves the current tab's state under a name and lets you reopen it in a new tab f
 - **Deleting a folder keeps its contents.** The items inside move up one level.
 - **If the saved skin is not available** (uninstalled or disabled), the view opens in the default layout and a notification tells you why. The saved view itself is not changed, so it opens with the skin again once the skin is back.
 - **Tabs that are not a library list** (Settings, URL tabs, extension pages) cannot be saved.
-- **What is not saved**: a skin's own state (its own search box, sort order, or current folder), the scroll position, and the selection.
+- **A skin's own screen is saved when the skin supports it.** Cinema 0.9.0 or later remembers its "View all" screen (which row, sort, descending / ascending, filter text) and the sort of its search results. A skin that does not support this opens on its first screen.
+- **What is not saved**: the scroll position and the selection.
 - Hover over an item to see a summary of what it contains.
 - Saved views are stored per profile and are included in the settings export (Settings → Backup).
 

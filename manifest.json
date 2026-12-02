@@ -5,7 +5,7 @@
   "description": "今のタブの状態（検索・絞り込み・並び替え・表示・スキン）を名前を付けて保存し、サイドパネルの一覧からいつでも新しいタブで開き直せます。ドラッグで並び替えとフォルダ分けができます。",
   "descriptionKey": "savedViews.manifest.description",
   "author": "WhiteCanvas Dev",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "0.1.0",
   "type": "plugin",
   "permissions": ["tabs:read", "tabs:open"],
