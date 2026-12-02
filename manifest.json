@@ -1,0 +1,33 @@
+{
+  "id": "saved-views",
+  "name": "Saved Views",
+  "nameKey": "savedViews.manifest.name",
+  "description": "今のタブの状態（検索・絞り込み・並び替え・表示・スキン）を名前を付けて保存し、サイドパネルの一覧からいつでも新しいタブで開き直せます。ドラッグで並び替えとフォルダ分けができます。",
+  "descriptionKey": "savedViews.manifest.description",
+  "author": "WhiteCanvas Dev",
+  "version": "0.1.0",
+  "minAppVersion": "0.1.0",
+  "type": "plugin",
+  "permissions": ["tabs:read", "tabs:open"],
+  "entry": "plugins/main.js",
+  "hooks": ["app-started"],
+  "provides": [
+    "savedViews.load",
+    "savedViews.saveCurrent",
+    "savedViews.open",
+    "savedViews.overwrite",
+    "savedViews.rename",
+    "savedViews.remove",
+    "savedViews.createFolder",
+    "savedViews.move",
+    "savedViews.setOpen",
+    "savedViews.undo"
+  ],
+  "pages": {
+    "panel": { "html": "pages/panel.html", "js": "pages/panel.js", "css": "pages/panel.css" }
+  },
+  "locales": { "ja": "locales/ja.json", "en": "locales/en.json" },
+  "group": "tools",
+  "tags": ["saved view", "bookmark", "search", "filter"],
+  "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M9.5 9h5M9.5 12h3\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+}

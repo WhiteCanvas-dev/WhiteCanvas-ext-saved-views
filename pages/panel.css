@@ -1,0 +1,205 @@
+/* Saved Views のサイドパネル。色は本体のテーマの変数（--skin-*）から取り、ライト / ダークに追従する。
+   見た目は本体のタグの欄・フォルダツリーに寄せる（同じ左パネルに並ぶので、行の高さと文字の大きさをそろえる） */
+
+body {
+  background: var(--skin-bg-surface);
+  color: var(--skin-text-primary);
+  font: 12px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+/* ランタイムの #app がスクロールしないよう、パネルの中で一覧だけをスクロールさせる（見出しを留めるため） */
+.sv {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.sv-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px 8px 12px;
+  border-bottom: 1px solid var(--skin-border);
+}
+
+.sv-header__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--skin-text-secondary);
+}
+
+.sv-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--skin-border);
+  border-radius: 4px;
+  background: var(--skin-bg-elevated);
+  color: var(--skin-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.sv-btn svg { width: 13px; height: 13px; }
+.sv-btn:hover { background: color-mix(in srgb, var(--skin-accent) 14%, var(--skin-bg-elevated)); }
+.sv-btn:focus-visible { outline: 2px solid var(--skin-accent); outline-offset: 1px; }
+.sv-btn--primary { border-color: color-mix(in srgb, var(--skin-accent) 55%, var(--skin-border)); }
+.sv-btn--icon { width: 26px; padding: 0; justify-content: center; }
+.sv-btn--icon svg { width: 15px; height: 15px; }
+
+/* 知らせ（保存できない理由・「元に戻す」）。一覧の上に留める */
+.sv-message {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 8px 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--skin-accent) 12%, var(--skin-bg-elevated));
+  color: var(--skin-text-primary);
+  line-height: 1.5;
+}
+.sv-message[hidden] { display: none; }
+.sv-message--warn { background: color-mix(in srgb, var(--wc-color-warning, #d9a441) 18%, var(--skin-bg-elevated)); }
+.sv-message__text { flex: 1; min-width: 0; }
+.sv-undo {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--skin-border);
+  border-radius: 4px;
+  background: var(--skin-bg-surface);
+  color: var(--skin-accent);
+  font: inherit;
+  cursor: pointer;
+}
+.sv-undo:hover { background: color-mix(in srgb, var(--skin-accent) 14%, var(--skin-bg-surface)); }
+
+.sv-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 0 24px;
+  outline: none;
+}
+.sv-list[hidden] { display: none; }
+
+.sv-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  margin: 0 4px;
+  padding-right: 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  /* 字下げは --sv-depth（JS が行ごとに入れる） */
+  padding-left: calc(6px + var(--sv-depth, 0) * 14px);
+}
+.sv-row:hover { background: color-mix(in srgb, var(--skin-accent) 10%, transparent); }
+.sv-row--selected { background: color-mix(in srgb, var(--skin-accent) 20%, transparent); }
+.sv-list:focus-visible .sv-row--selected { outline: 1px solid var(--skin-accent); outline-offset: -1px; }
+.sv-row--dragging { opacity: 0.45; }
+
+.sv-row__chevron {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--skin-text-secondary);
+}
+.sv-row__chevron svg { width: 10px; height: 10px; transition: transform 0.12s; }
+.sv-row--open > .sv-row__chevron svg { transform: rotate(90deg); }
+
+.sv-row__icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  color: var(--skin-text-secondary);
+}
+.sv-row[data-type="view"] .sv-row__icon { color: var(--skin-accent); }
+
+.sv-row__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sv-row[data-type="folder"] .sv-row__name { font-weight: 600; }
+
+.sv-rename {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--skin-accent);
+  border-radius: 3px;
+  background: var(--skin-bg-base);
+  color: var(--skin-text-primary);
+  font: inherit;
+  user-select: text;
+}
+.sv-rename:focus { outline: none; }
+
+/* ドラッグの落とす先。前後は線・中へは枠 */
+.sv-row--drop-before::before,
+.sv-row--drop-after::after {
+  content: '';
+  position: absolute;
+  left: calc(6px + var(--sv-depth, 0) * 14px);
+  right: 4px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--skin-accent);
+  pointer-events: none;
+}
+.sv-row--drop-before::before { top: -1px; }
+.sv-row--drop-after::after { bottom: -1px; }
+.sv-row--drop-inside {
+  background: color-mix(in srgb, var(--skin-accent) 22%, transparent);
+  box-shadow: inset 0 0 0 1px var(--skin-accent);
+}
+.sv-list--drop-end::after {
+  content: '';
+  display: block;
+  height: 2px;
+  margin: 2px 8px 0 10px;
+  border-radius: 1px;
+  background: var(--skin-accent);
+}
+.sv-list--dragging .sv-row { cursor: grabbing; }
+.sv-list--dragging .sv-row:hover { background: transparent; }
+
+.sv-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--skin-text-secondary);
+  user-select: none;
+}
+.sv-empty[hidden] { display: none; }
+.sv-empty svg { width: 32px; height: 32px; opacity: 0.5; }
+.sv-empty__title { margin: 12px 0 6px; font-size: 13px; color: var(--skin-text-primary); }
+.sv-empty__body { margin: 0; line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-row__chevron svg { transition: none; }
+}
