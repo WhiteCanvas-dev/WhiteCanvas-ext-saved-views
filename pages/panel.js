@@ -68,6 +68,16 @@
     return out;
   }
 
+  /**
+   * 並び・表示の値を表示言語の言葉にする（T335）。本体が値を足したなどで訳が無いものは、値をそのまま出す
+   * （要約が欠けるより、内部の名前でも出るほうが条件を確かめられる）
+   */
+  function valueLabel(kind, value) {
+    var key = 'savedViews.summary.' + kind + '.' + value;
+    var text = t(key);
+    return text && text !== key ? text : value;
+  }
+
   /** 項目に乗せたときに出す、保存した中身の要約（開かずに条件を確かめられるように） */
   function summary(state) {
     var s = state || {};
@@ -77,8 +87,14 @@
       lines.push(t('savedViews.summary.filters') + ': ' + s.filters.map(function (f) { return f && (f.label || f.value); }).filter(Boolean).join(' / '));
     }
     if (lines.length === 0) lines.push(t('savedViews.summary.none'));
-    if (s.sort && s.sort.key) lines.push(t('savedViews.summary.sort') + ': ' + s.sort.key + (s.sort.dir === 'asc' ? ' ↑' : ' ↓'));
-    if (s.view && s.view.mode) lines.push(t('savedViews.summary.view') + ': ' + s.view.mode);
+    if (s.sort && s.sort.key) {
+      // ランダムは並びの値に種が付く（random:<種>）。種は利用者には意味が無いので出さない。
+      // 向きもランダムでは意味が無いので付けない
+      var isRandom = /^random:/.test(s.sort.key);
+      lines.push(t('savedViews.summary.sort') + ': ' + valueLabel('sort', isRandom ? 'random' : s.sort.key) +
+        (isRandom ? '' : ' ' + t(s.sort.dir === 'asc' ? 'savedViews.summary.asc' : 'savedViews.summary.desc')));
+    }
+    if (s.view && s.view.mode) lines.push(t('savedViews.summary.view') + ': ' + valueLabel('view', s.view.mode));
     if (s.skinId) lines.push(t('savedViews.summary.skin') + ': ' + s.skinId);
     return lines.join('\n');
   }
