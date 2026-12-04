@@ -1,6 +1,6 @@
 {
   "savedViews.manifest.name": "保存したビュー",
-  "savedViews.manifest.description": "今のタブの状態（検索・絞り込み・並び替え・表示・スキン）を名前を付けて保存し、サイドパネルの一覧からいつでも新しいタブで開き直せます。ドラッグで並び替えとフォルダ分けができます。",
+  "savedViews.manifest.description": "今の検索・絞り込み・並び・表示を名前を付けて保存し、サイドパネルからいつでも開き直せます。",
   "savedViews.nav.tooltip": "保存したビュー",
   "savedViews.title": "保存したビュー",
   "savedViews.save": "保存",

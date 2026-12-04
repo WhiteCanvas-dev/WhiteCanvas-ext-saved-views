@@ -1,6 +1,6 @@
 {
   "savedViews.manifest.name": "Saved Views",
-  "savedViews.manifest.description": "Save the current tab's state (search, filters, sort, view, skin) under a name and reopen it in a new tab from the side panel at any time. Drag to reorder and organize into folders.",
+  "savedViews.manifest.description": "Save the current search, filters, sort, and view under a name, and reopen it from the side panel at any time.",
   "savedViews.nav.tooltip": "Saved Views",
   "savedViews.title": "Saved Views",
   "savedViews.save": "Save",
